@@ -2242,6 +2242,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 9113068014340662769}
+  - component: {fileID: 6411646532817398589}
   m_Layer: 8
   m_Name: PlayerArmature
   m_TagString: Player
@@ -2267,6 +2268,37 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6411646532817398589
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9113068014340662766}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8c0d974dfbed2f40a57f257337ad14d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _leftUpperLeg: {fileID: 0}
+  _rightUpperLeg: {fileID: 0}
+  _leftLowerLeg: {fileID: 0}
+  _rightLowerLeg: {fileID: 0}
+  _leftUpperArm: {fileID: 0}
+  _rightUpperArm: {fileID: 0}
+  _leftLowerArm: {fileID: 0}
+  _rightLowerArm: {fileID: 0}
+  _frequency: 2
+  _legSwing: 30
+  _kneeBend: 40
+  _armDrop: 20
+  _armSwing: 20
+  _elbowBend: 30
+  _blendSpeed: 6
+  _leftSign: 1
+  _rightSign: 1
+  _leftArmSign: 1
+  _rightArmSign: 1
 --- !u!1 &9113068014464573603
 GameObject:
   m_ObjectHideFlags: 0
