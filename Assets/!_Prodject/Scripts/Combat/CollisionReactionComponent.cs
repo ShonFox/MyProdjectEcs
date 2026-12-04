@@ -23,6 +23,10 @@ public class CollisionReactionComponent : MonoBehaviour
     [Tooltip("Сила эффекта: сколько урона или лечения.")]
     public float Value = 20f;
 
+    // В метод попадания пули (OnTriggerEnter или аналог)
+    [SerializeField] private GameObject _explosionPrefab; // перетащи префаб Explosion в инспекторе
+
+
     [HideInInspector] public GameObject Owner; // кто выпустил пулю (заполняет ShootAbility)
 
     // Пуля летит с Rigidbody — все её удары приходят сюда
@@ -92,6 +96,7 @@ public class CollisionReactionComponent : MonoBehaviour
         {
             var hp = hit.GetComponent<HealthComponent>();
             if (hp != null) hp.ChangeHealth(-Value);
+            SpawnExplosion(collision.contacts[0].point); // <- передали точку попадания
             Destroy(gameObject);
             return;
         }
@@ -101,6 +106,7 @@ public class CollisionReactionComponent : MonoBehaviour
                            Owner.GetComponent<RicochetPerkComponent>() != null;
         if (!hasRicochet)
         {
+            SpawnExplosion(collision.contacts[0].point); // <- и здесь
             Destroy(gameObject);
             return;
         }
@@ -110,6 +116,12 @@ public class CollisionReactionComponent : MonoBehaviour
         var rb = GetComponent<Rigidbody>();
         if (rb != null)
             rb.velocity = Vector3.Reflect(rb.velocity, collision.contacts[0].normal);
+    }
+
+    private void SpawnExplosion(Vector3 at)
+    {
+        // Spawn без родителя: взрыв живёт своей смертью, пуля не тянет его за собой
+        Object.Instantiate(_explosionPrefab, at, Quaternion.identity);
     }
 }
 
