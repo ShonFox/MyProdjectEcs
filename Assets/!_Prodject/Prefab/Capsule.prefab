@@ -131,7 +131,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Reaction: 0
   TargetTag: Enemy
-  Value: 10
+  Value: 50
   _explosionPrefab: {fileID: 8781533107320286907, guid: 94f8327ae212cb04bb27daf9118bdad0, type: 3}
   Owner: {fileID: 0}
 --- !u!1 &6292681754728106974

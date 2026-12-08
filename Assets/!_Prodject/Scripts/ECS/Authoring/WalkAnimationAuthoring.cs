@@ -1,20 +1,19 @@
 // Authoring/WalkAnimationAuthoring.cs — полная замена
+using System;
 using Unity.Entities;
 using UnityEngine;
 
 /// <summary>
 /// Процедурная анимация ходьбы: ноги и руки машут синусоидой, когда
 /// персонаж реально двигается (скорость считаем по смещению).
-/// Подходит и игроку, и врагу — источник движения неважен.
 ///
-/// Кости крутятся вокруг ОСЕЙ ПЕРСОНАЖА в мире, а не вокруг локальных
-/// осей костей — поэтому конечности не уводятся вбок или вверх.
-///
-/// Руки делаются из T-позы в два движения:
-/// 1) ОПУСКАНИЕ (armDrop): поворот вокруг оси «вперёд персонажа»
-///    прижимает растопыренную руку к корпусу;
-/// 2) МАХ (armSwing): поворот вокруг оси «право персонажа» качает
-///    уже прижатую руку вперёд-назад, перекрёстно к ногам.
+/// ГЛАВНОЕ НОВОЕ: руки прописываются ПОСЛЕ аниматора. Порядок кадра:
+/// Update (наш скрипт) -> аниматор перезаписывает кости -> LateUpdate.
+/// Мы кэшируем рассчитанные повороты костей рук и повторно применяем
+/// их в LateUpdate — поверх всего, что написал аниматор. Пока играет
+/// каст (IsCasting), LateUpdate руки не трогает, ими владеет клип.
+/// Каст кончился — скрипт снова последний, и руки машут при ходьбе,
+/// что бы ни происходило в аниматоре.
 /// </summary>
 public class WalkAnimationAuthoring : MonoBehaviour, IConvertGameObjectToEntity
 {
@@ -41,9 +40,7 @@ public class WalkAnimationAuthoring : MonoBehaviour, IConvertGameObjectToEntity
     [SerializeField] private float _kneeBend = 40f;
 
     [Header("Руки")]
-    [Tooltip("Насколько прижать руки к корпусу из T-позы, градусы. " +
-             "0 — руки торчат в стороны как у aircraft carrier, " +
-             "70 — руки вдоль тела. Если руки пошли ВВЕРХ — поставь минус.")]
+    [Tooltip("Насколько прижать руки к корпусу из T-позы, градусы.")]
     [SerializeField] private float _armDrop = 65f;
 
     [Tooltip("Размах маха руки, градусы. Обычно меньше, чем у ног.")]
@@ -57,21 +54,27 @@ public class WalkAnimationAuthoring : MonoBehaviour, IConvertGameObjectToEntity
     [SerializeField] private float _blendSpeed = 6f;
 
     [Header("Знаки (подбираются в Play Mode, потом переносятся в редактор)")]
-    [Tooltip("Знак ЛЕВОЙ ноги: 1 или -1.")]
     [SerializeField] private float _leftSign = 1f;
-
-    [Tooltip("Знак ПРАВОЙ ноги. Ось общая, поэтому обычно РАВЕН левому.")]
     [SerializeField] private float _rightSign = 1f;
-
-    [Tooltip("Знак ЛЕВОЙ руки.")]
     [SerializeField] private float _leftArmSign = 1f;
-
-    [Tooltip("Знак ПРАВОЙ руки. Обычно равен знаку левой руки.")]
     [SerializeField] private float _rightArmSign = 1f;
 
+    [Header("Каст")]
+    [Tooltip("Способность стрельбы этого персонажа. Пока у неё IsCasting = true, " +
+             "скрипт не трогает кости рук — ими управляет анимация каста.")]
+    [SerializeField] private ShootAbility _shootAbility;
+
+    // Кости рук одним массивом: [0] левое плечо, [1] правое плечо,
+    // [2] левое предплечье, [3] правое предплечье
+    private Transform[] _armBones;
+
+    // Последние рассчитанные мировые повороты костей рук.
+    // LateUpdate повторно применяет их ПОСЛЕ аниматора
+    private Quaternion?[] _armCache;
+
+    private bool _wasCastingPrev;
+
     // --- Позы покоя костей, запомненные в Awake ---
-    // Храним ОТНОСИТЕЛЬНО корня: персонаж поворачивается,
-    // и поза покоя должна «ехать» вместе с ним
     private Quaternion _restLeftUp;
     private Quaternion _restRightUp;
     private Quaternion _restLeftLow;
@@ -81,17 +84,17 @@ public class WalkAnimationAuthoring : MonoBehaviour, IConvertGameObjectToEntity
     private Quaternion _restLeftForearm;
     private Quaternion _restRightForearm;
 
-    // --- Состояние анимации (живёт на объекте, переживает кадры) ---
-    private float _phase;          // текущая фаза шага (в полных циклах)
-    private float _weight;         // 0 — стоим, 1 — полный размах
-    private Vector3 _lastPosition; // где были в прошлом кадре
-    private bool _wasAnimating;    // анимировали ли в прошлом кадре
+    // --- Состояние анимации ---
+    private float _phase;
+    private float _weight;
+    private Vector3 _lastPosition;
+    private bool _wasAnimating;
 
     private void Awake()
     {
         _lastPosition = transform.position;
 
-        // Автопоиск костей по именам — если автор не перетащил вручную
+        // Автопоиск костей по именам — если не перетащил вручную
         _leftUpperLeg = _leftUpperLeg ? _leftUpperLeg : FindBone("Left_UpperLeg");
         _rightUpperLeg = _rightUpperLeg ? _rightUpperLeg : FindBone("Right_UpperLeg");
         _leftLowerLeg = _leftLowerLeg ? _leftLowerLeg : FindBone("Left_LowerLeg");
@@ -101,7 +104,7 @@ public class WalkAnimationAuthoring : MonoBehaviour, IConvertGameObjectToEntity
         _leftLowerArm = _leftLowerArm ? _leftLowerArm : FindBone("Left_LowerArm");
         _rightLowerArm = _rightLowerArm ? _rightLowerArm : FindBone("Right_LowerArm");
 
-        // Запоминаем позу покоя КАЖДОЙ кости относительно корня персонажа
+        // Запоминаем позу покоя каждой кости относительно корня персонажа
         if (_leftUpperLeg != null) _restLeftUp = RelToRoot(_leftUpperLeg);
         if (_rightUpperLeg != null) _restRightUp = RelToRoot(_rightUpperLeg);
         if (_leftLowerLeg != null) _restLeftLow = RelToRoot(_leftLowerLeg);
@@ -111,11 +114,21 @@ public class WalkAnimationAuthoring : MonoBehaviour, IConvertGameObjectToEntity
         if (_leftLowerArm != null) _restLeftForearm = RelToRoot(_leftLowerArm);
         if (_rightLowerArm != null) _restRightForearm = RelToRoot(_rightLowerArm);
 
-        // Диагностика: сразу видно, какие кости нашлись, а какие — нет
+        // Массив костей рук и кэш поворотов для LateUpdate
+        _armBones = new[] { _leftUpperArm, _rightUpperArm, _leftLowerArm, _rightLowerArm };
+        _armCache = new Quaternion?[4];
+
+        // Способность стрельбы: она сообщает, когда руки заняты кастом
+        _shootAbility = _shootAbility ? _shootAbility
+            : GetComponentInParent<ShootAbility>();
+        if (_shootAbility == null)
+            _shootAbility = GetComponentInChildren<ShootAbility>();
+
         Debug.Log($"[Anim] Ноги: L={(_leftUpperLeg != null)}/{(_leftLowerLeg != null)}, " +
                   $"R={(_rightUpperLeg != null)}/{(_rightLowerLeg != null)}; " +
                   $"Руки: L={(_leftUpperArm != null)}/{(_leftLowerArm != null)}, " +
-                  $"R={(_rightUpperArm != null)}/{(_rightLowerArm != null)}");
+                  $"R={(_rightUpperArm != null)}/{(_rightLowerArm != null)}; " +
+                  $"Стрельба: {(_shootAbility != null ? "найдена" : "НЕТ — кэш рук не заведётся")}");
     }
 
     /// <summary>Поворот кости, выраженный в системе координат корня.</summary>
@@ -139,25 +152,21 @@ public class WalkAnimationAuthoring : MonoBehaviour, IConvertGameObjectToEntity
 
         if (moving)
         {
-            // Фаза течёт пропорционально реальной скорости:
-            // быстрее бежим — чаще шаги (частота = базовая × скорость/5)
             _phase += dt * _frequency * Mathf.Clamp(speed / 5f, 0.5f, 3f);
         }
 
-        // Плавно наращиваем/гасим анимацию, чтобы не было «щёлканья»
+        // Плавно наращиваем/гасим анимацию
         _weight = Mathf.MoveTowards(_weight, moving ? 1f : 0f, dt * _blendSpeed);
 
         if (_weight <= 0.001f)
         {
-            // Совсем остановились: вернуть кости в позу покоя один раз
             if (_wasAnimating) ResetBones();
             _wasAnimating = false;
             return;
         }
         _wasAnimating = true;
 
-        // Оси ПЕРСОНАЖА в мировых координатах:
-        // right — ось маха (вперёд-назад), forward — ось прижимания рук
+        // Оси ПЕРСОНАЖА в мировых координатах
         Vector3 swingAxis = transform.right;
         Vector3 pressAxis = transform.forward;
         Quaternion rootRot = transform.rotation;
@@ -165,48 +174,68 @@ public class WalkAnimationAuthoring : MonoBehaviour, IConvertGameObjectToEntity
         // Основная волна шага: от -1 до 1 и обратно
         float a = Mathf.Sin(_phase * 2f * Mathf.PI);
 
-        // ===== НОГИ: в противофазе =====
+        // ===== НОГИ: в противофазе — работают всегда, даже в касте =====
         float thighL = -_legSwing * a * _weight * _leftSign;
         float thighR = _legSwing * a * _weight * _rightSign;
 
         SetSwing(_leftUpperLeg, _restLeftUp, thighL, swingAxis, rootRot);
         SetSwing(_rightUpperLeg, _restRightUp, thighR, swingAxis, rootRot);
 
-        // Колено: сгибается, когда нога уходит назад
         float kneeL = thighL + _kneeBend * (0.5f - 0.5f * a) * _weight * _leftSign;
         float kneeR = thighR + _kneeBend * (0.5f + 0.5f * a) * _weight * _rightSign;
 
         SetSwing(_leftLowerLeg, _restLeftLow, kneeL, swingAxis, rootRot);
         SetSwing(_rightLowerLeg, _restRightLow, kneeR, swingAxis, rootRot);
 
-        // ===== РУКИ: прижать к корпусу и махать перекрёстно =====
-        // Прижимание: левая рука (смотрит в -X) опускается положительным
-        // углом вокруг forward, правая (в +X) — отрицательным.
-        // Прижимание масштабируем на _weight, чтобы при остановке
-        // персонаж плавно возвращался в исходную T-позу
+        // ===== РУКИ: во время каста их ведёт аниматор, не мешаем =====
+        if (_shootAbility != null && _shootAbility.IsCasting) return;
+
         float dropL = _armDrop * _weight;
         float dropR = -_armDrop * _weight;
 
-        // Мах: рука той же стороны идёт против ноги (перекрёстная координация)
         float armL = -_armSwing * -a * _weight * _leftArmSign;
         float armR = -_armSwing * a * _weight * _rightArmSign;
 
-        SetArm(_leftUpperArm, _restLeftArm, armL, dropL, swingAxis, pressAxis, rootRot);
-        SetArm(_rightUpperArm, _restRightArm, armR, dropR, swingAxis, pressAxis, rootRot);
+        SetArm(_leftUpperArm, _restLeftArm, armL, dropL, swingAxis, pressAxis, rootRot, 0);
+        SetArm(_rightUpperArm, _restRightArm, armR, dropR, swingAxis, pressAxis, rootRot, 1);
 
-        // Локоть: сгибается, когда рука уходит вперёд (как у бегуна).
-        // Знак подгоняем знаком маха руки — сгиб живёт на той же оси
         float elbowL = armL + _elbowBend * (0.5f + 0.5f * a) * _weight * _leftArmSign;
         float elbowR = armR + _elbowBend * (0.5f - 0.5f * a) * _weight * _rightArmSign;
 
-        SetArm(_leftLowerArm, _restLeftForearm, elbowL, dropL, swingAxis, pressAxis, rootRot);
-        SetArm(_rightLowerArm, _restRightForearm, elbowR, dropR, swingAxis, pressAxis, rootRot);
+        SetArm(_leftLowerArm, _restLeftForearm, elbowL, dropL, swingAxis, pressAxis, rootRot, 2);
+        SetArm(_rightLowerArm, _restRightForearm, elbowR, dropR, swingAxis, pressAxis, rootRot, 3);
     }
 
     /// <summary>
-    /// Ставит кость в позу «покой + поворот на angle вокруг оси персонажа».
-    /// Поворот применяется В МИРЕ — локальные оси кости не участвуют.
+    /// Поздний ход: аниматор уже отработал в этом кадре — переписываем
+    /// руки своим последним рассчитанным поворотом. Пока каст играет,
+    /// руки не трогаем, ими владеет клип.
     /// </summary>
+    private void LateUpdate()
+    {
+        bool casting = _shootAbility != null && _shootAbility.IsCasting;
+
+        if (casting)
+        {
+            _wasCastingPrev = true;
+            return;
+        }
+
+        if (_wasCastingPrev)
+        {
+            _wasCastingPrev = false;
+            Debug.Log("[Anim] Каст закончен — руки снова под управлением скрипта ходьбы");
+        }
+
+        if (_armCache == null || _armBones == null) return;
+
+        for (int i = 0; i < _armBones.Length; i++)
+        {
+            if (_armBones[i] != null && _armCache[i].HasValue)
+                _armBones[i].rotation = _armCache[i].Value;
+        }
+    }
+
     private void SetSwing(Transform bone, Quaternion rest, float angle,
         Vector3 axis, Quaternion rootRot)
     {
@@ -215,37 +244,42 @@ public class WalkAnimationAuthoring : MonoBehaviour, IConvertGameObjectToEntity
     }
 
     /// <summary>
-    /// Ставит кость руки в позу «покой + прижатие + мах»:
-    /// сначала прижимаем к корпусу (pressAxis), потом машем (swingAxis).
+    /// Ставит кость руки в позу «покой + прижатие + мах» и запоминает
+    /// результат в кэш для LateUpdate. cacheIndex: 0..3 или -1 — без кэша.
     /// </summary>
     private void SetArm(Transform bone, Quaternion rest, float swingAngle,
-        float dropAngle, Vector3 swingAxis, Vector3 pressAxis, Quaternion rootRot)
+        float dropAngle, Vector3 swingAxis, Vector3 pressAxis, Quaternion rootRot,
+        int cacheIndex)
     {
         if (bone == null) return;
         bone.rotation = Quaternion.AngleAxis(swingAngle, swingAxis)
                       * Quaternion.AngleAxis(dropAngle, pressAxis)
                       * (rootRot * rest);
+        if (cacheIndex >= 0 && _armCache != null)
+            _armCache[cacheIndex] = bone.rotation;
     }
 
-    /// <summary>Возвращает все кости в позу покоя.</summary>
+    /// <summary>Возвращает кости в позу покоя.</summary>
     private void ResetBones()
     {
         Vector3 axis = transform.right;
+        Vector3 press = transform.forward;
         Quaternion rootRot = transform.rotation;
+
         SetSwing(_leftUpperLeg, _restLeftUp, 0f, axis, rootRot);
         SetSwing(_rightUpperLeg, _restRightUp, 0f, axis, rootRot);
         SetSwing(_leftLowerLeg, _restLeftLow, 0f, axis, rootRot);
         SetSwing(_rightLowerLeg, _restRightLow, 0f, axis, rootRot);
-        // Руки в покое — тоже в исходную T-позу: персонаж «потягивается»
-        SetSwing(_leftUpperArm, _restLeftArm, 0f, axis, rootRot);
-        SetSwing(_rightUpperArm, _restRightArm, 0f, axis, rootRot);
-        SetSwing(_leftLowerArm, _restLeftForearm, 0f, axis, rootRot);
-        SetSwing(_rightLowerArm, _restRightForearm, 0f, axis, rootRot);
+
+        // Руки в покой — и кэш тоже, чтобы LateUpdate держал именно покой
+        SetArm(_leftUpperArm, _restLeftArm, 0f, 0f, axis, press, rootRot, 0);
+        SetArm(_rightUpperArm, _restRightArm, 0f, 0f, axis, press, rootRot, 1);
+        SetArm(_leftLowerArm, _restLeftForearm, 0f, 0f, axis, press, rootRot, 2);
+        SetArm(_rightLowerArm, _restRightForearm, 0f, 0f, axis, press, rootRot, 3);
     }
 
     private Transform FindBone(string name)
     {
-        // Ищем кость по точному имени среди всех потомков
         foreach (var t in GetComponentsInChildren<Transform>())
         {
             if (t.name == name) return t;
@@ -256,7 +290,6 @@ public class WalkAnimationAuthoring : MonoBehaviour, IConvertGameObjectToEntity
     public void Convert(Entity entity, EntityManager dstManager,
         GameObjectConversionSystem conversionSystem)
     {
-        // Только метка: система найдёт сущность, а кости возьмёт с объекта
         dstManager.AddComponent<WalkAnimationTag>(entity);
     }
 }

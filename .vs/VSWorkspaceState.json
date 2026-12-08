@@ -1,0 +1,15 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\Assets",
+    "\\Assets\\!_Prodject",
+    "\\Assets\\!_Prodject\\Scripts",
+    "\\Assets\\!_Prodject\\Scripts\\Abilities",
+    "\\Assets\\!_Prodject\\Scripts\\Combat",
+    "\\Assets\\!_Prodject\\Scripts\\Config",
+    "\\Assets\\!_Prodject\\Scripts\\ECS",
+    "\\Assets\\!_Prodject\\Scripts\\ECS\\Systems"
+  ],
+  "SelectedNode": "\\Assets\\!_Prodject\\Scripts\\ECS\\Systems\\ThirdPersonCameraSystem.cs",
+  "PreviewInSolutionExplorer": false
+}

@@ -1,0 +1,182 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\Unity\\My project\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Unity\\My project\\Assets\\!_Prodject\\Scripts\\Traps\\SpikeTrap.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Assets\\!_Prodject\\Scripts\\Traps\\SpikeTrap.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Unity\\My project\\Assets\\!_Prodject\\Scripts\\Traps\\CrushTrap.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Assets\\!_Prodject\\Scripts\\Traps\\CrushTrap.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Unity\\My project\\Assets\\!_Prodject\\Scripts\\Combat\\CollisionReactionComponent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Assets\\!_Prodject\\Scripts\\Combat\\CollisionReactionComponent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Unity\\My project\\Assets\\!_Prodject\\Scripts\\Combat\\DeathRagdoll.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Assets\\!_Prodject\\Scripts\\Combat\\DeathRagdoll.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Unity\\My project\\Assets\\!_Prodject\\Scripts\\ECS\\Systems\\ThirdPersonCameraSystem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Assets\\!_Prodject\\Scripts\\ECS\\Systems\\ThirdPersonCameraSystem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Unity\\My project\\Assets\\!_Prodject\\Scripts\\Combat\\HealthComponent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Assets\\!_Prodject\\Scripts\\Combat\\HealthComponent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Unity\\My project\\Assets\\!_Prodject\\Scripts\\ECS\\Systems\\WalkAnimationSystem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Assets\\!_Prodject\\Scripts\\ECS\\Systems\\WalkAnimationSystem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Unity\\My project\\Assets\\!_Prodject\\Scripts\\Abilities\\ShootAbility.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Assets\\!_Prodject\\Scripts\\Abilities\\ShootAbility.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Unity\\My project\\Assets\\!_Prodject\\Scripts\\ECS\\Authoring\\WalkAnimationAuthoring.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Assets\\!_Prodject\\Scripts\\ECS\\Authoring\\WalkAnimationAuthoring.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "SpikeTrap.cs",
+              "DocumentMoniker": "D:\\Unity\\My project\\Assets\\!_Prodject\\Scripts\\Traps\\SpikeTrap.cs",
+              "RelativeDocumentMoniker": "Assets\\!_Prodject\\Scripts\\Traps\\SpikeTrap.cs",
+              "ToolTip": "D:\\Unity\\My project\\Assets\\!_Prodject\\Scripts\\Traps\\SpikeTrap.cs",
+              "RelativeToolTip": "Assets\\!_Prodject\\Scripts\\Traps\\SpikeTrap.cs",
+              "ViewState": "AgIAAFkAAAAAAAAAAAAQwIsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-08T15:34:27.07Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "CrushTrap.cs",
+              "DocumentMoniker": "D:\\Unity\\My project\\Assets\\!_Prodject\\Scripts\\Traps\\CrushTrap.cs",
+              "RelativeDocumentMoniker": "Assets\\!_Prodject\\Scripts\\Traps\\CrushTrap.cs",
+              "ToolTip": "D:\\Unity\\My project\\Assets\\!_Prodject\\Scripts\\Traps\\CrushTrap.cs",
+              "RelativeToolTip": "Assets\\!_Prodject\\Scripts\\Traps\\CrushTrap.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAGkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-08T15:29:21.479Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "CollisionReactionComponent.cs",
+              "DocumentMoniker": "D:\\Unity\\My project\\Assets\\!_Prodject\\Scripts\\Combat\\CollisionReactionComponent.cs",
+              "RelativeDocumentMoniker": "Assets\\!_Prodject\\Scripts\\Combat\\CollisionReactionComponent.cs",
+              "ToolTip": "D:\\Unity\\My project\\Assets\\!_Prodject\\Scripts\\Combat\\CollisionReactionComponent.cs",
+              "RelativeToolTip": "Assets\\!_Prodject\\Scripts\\Combat\\CollisionReactionComponent.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-08T15:24:45.445Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "ThirdPersonCameraSystem.cs",
+              "DocumentMoniker": "D:\\Unity\\My project\\Assets\\!_Prodject\\Scripts\\ECS\\Systems\\ThirdPersonCameraSystem.cs",
+              "RelativeDocumentMoniker": "Assets\\!_Prodject\\Scripts\\ECS\\Systems\\ThirdPersonCameraSystem.cs",
+              "ToolTip": "D:\\Unity\\My project\\Assets\\!_Prodject\\Scripts\\ECS\\Systems\\ThirdPersonCameraSystem.cs",
+              "RelativeToolTip": "Assets\\!_Prodject\\Scripts\\ECS\\Systems\\ThirdPersonCameraSystem.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAE4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-08T11:35:54.047Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "HealthComponent.cs",
+              "DocumentMoniker": "D:\\Unity\\My project\\Assets\\!_Prodject\\Scripts\\Combat\\HealthComponent.cs",
+              "RelativeDocumentMoniker": "Assets\\!_Prodject\\Scripts\\Combat\\HealthComponent.cs",
+              "ToolTip": "D:\\Unity\\My project\\Assets\\!_Prodject\\Scripts\\Combat\\HealthComponent.cs",
+              "RelativeToolTip": "Assets\\!_Prodject\\Scripts\\Combat\\HealthComponent.cs",
+              "ViewState": "AgIAABsAAAAAAAAAAAAQwE0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-08T11:35:24.707Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "DeathRagdoll.cs",
+              "DocumentMoniker": "D:\\Unity\\My project\\Assets\\!_Prodject\\Scripts\\Combat\\DeathRagdoll.cs",
+              "RelativeDocumentMoniker": "Assets\\!_Prodject\\Scripts\\Combat\\DeathRagdoll.cs",
+              "ToolTip": "D:\\Unity\\My project\\Assets\\!_Prodject\\Scripts\\Combat\\DeathRagdoll.cs",
+              "RelativeToolTip": "Assets\\!_Prodject\\Scripts\\Combat\\DeathRagdoll.cs",
+              "ViewState": "AgIAACIAAAAAAAAAAAAQwFQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-08T11:33:35.671Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "ShootAbility.cs",
+              "DocumentMoniker": "D:\\Unity\\My project\\Assets\\!_Prodject\\Scripts\\Abilities\\ShootAbility.cs",
+              "RelativeDocumentMoniker": "Assets\\!_Prodject\\Scripts\\Abilities\\ShootAbility.cs",
+              "ToolTip": "D:\\Unity\\My project\\Assets\\!_Prodject\\Scripts\\Abilities\\ShootAbility.cs",
+              "RelativeToolTip": "Assets\\!_Prodject\\Scripts\\Abilities\\ShootAbility.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-08T11:33:13.215Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "WalkAnimationAuthoring.cs",
+              "DocumentMoniker": "D:\\Unity\\My project\\Assets\\!_Prodject\\Scripts\\ECS\\Authoring\\WalkAnimationAuthoring.cs",
+              "RelativeDocumentMoniker": "Assets\\!_Prodject\\Scripts\\ECS\\Authoring\\WalkAnimationAuthoring.cs",
+              "ToolTip": "D:\\Unity\\My project\\Assets\\!_Prodject\\Scripts\\ECS\\Authoring\\WalkAnimationAuthoring.cs",
+              "RelativeToolTip": "Assets\\!_Prodject\\Scripts\\ECS\\Authoring\\WalkAnimationAuthoring.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-08T11:32:07.492Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "WalkAnimationSystem.cs",
+              "DocumentMoniker": "D:\\Unity\\My project\\Assets\\!_Prodject\\Scripts\\ECS\\Systems\\WalkAnimationSystem.cs",
+              "RelativeDocumentMoniker": "Assets\\!_Prodject\\Scripts\\ECS\\Systems\\WalkAnimationSystem.cs",
+              "ToolTip": "D:\\Unity\\My project\\Assets\\!_Prodject\\Scripts\\ECS\\Systems\\WalkAnimationSystem.cs",
+              "RelativeToolTip": "Assets\\!_Prodject\\Scripts\\ECS\\Systems\\WalkAnimationSystem.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-08T11:09:59.652Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%3"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

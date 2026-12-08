@@ -238,6 +238,20 @@ NavMeshAgent:
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
+--- !u!114 &64678158
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 64678147}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3f66a324852186d428ff8722b9aa29ab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _ragdollPrefab: {fileID: 861348022703595863, guid: 788f842da49347143a104992c8acf68a, type: 3}
+  _corpseLifetime: 5
 --- !u!1 &85279636
 GameObject:
   m_ObjectHideFlags: 0
@@ -1229,7 +1243,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 9113068014340662766, guid: 4d6eb073f1590854ca4e8f1c1e5deeef, type: 3}
       propertyPath: m_Name
-      value: PlayerArmature (1)
+      value: Enemy
       objectReference: {fileID: 0}
     - target: {fileID: 9113068014340662766, guid: 4d6eb073f1590854ca4e8f1c1e5deeef, type: 3}
       propertyPath: m_TagString
@@ -1281,6 +1295,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4d6eb073f1590854ca4e8f1c1e5deeef, type: 3}
+--- !u!4 &1193963754 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 9187437313355142985, guid: 4d6eb073f1590854ca4e8f1c1e5deeef, type: 3}
+  m_PrefabInstance: {fileID: 9113068013104139649}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1338650673
 GameObject:
   m_ObjectHideFlags: 0
@@ -2268,6 +2287,10 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 6411646532817398589, guid: 4d6eb073f1590854ca4e8f1c1e5deeef, type: 3}
+      propertyPath: _shootAbility
+      value: 
+      objectReference: {fileID: 9113068013104139656}
     - target: {fileID: 9113068014340662766, guid: 4d6eb073f1590854ca4e8f1c1e5deeef, type: 3}
       propertyPath: m_Name
       value: PlayerArmature
@@ -2384,8 +2407,15 @@ MonoBehaviour:
   _bulletSpeed: 10
   _bulletLifetime: 5
   _shootDelay: 0.5
+  _muzzlePoint: {fileID: 1193963754}
+  _minSpawnHeight: 1.2
   _spawnOffset: 0.7
   _spawnHeight: 1.5
+  _animator: {fileID: 9113068013104139671}
+  _shootTrigger: Shoot
+  _castLayerName: Cast
+  _castDuration: 1
+  _fallbackSpawnDelay: 1
 --- !u!54 &9113068013104139657
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -2506,3 +2536,38 @@ MonoBehaviour:
   _glowStrength: 3
   _fadeSpeed: 4
   _property: _GlowStrength
+--- !u!95 &9113068013104139671
+Animator:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9113068013104139650}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 1ef7ab3326b6af94697ff0cdae1f3074, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &9113068013104139674
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9113068013104139650}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3f66a324852186d428ff8722b9aa29ab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _ragdollPrefab: {fileID: 861348022703595863, guid: 788f842da49347143a104992c8acf68a, type: 3}
+  _corpseLifetime: 5
