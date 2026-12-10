@@ -13,8 +13,10 @@ public class GameInstaller : MonoInstaller
     public enum ConfigSource
     {
         Dummy,           // параметры прямо в коде
-        ScriptableObject // параметры из ассета
+        ScriptableObject, // параметры из ассета (прошлая практика)
+        File             // параметры из JSON-файла (новая практика)
     }
+
 
     [Header("Источник настроек")]
     [Tooltip("Dummy — значения в коде. ScriptableObject — из ассета.")]
@@ -27,16 +29,15 @@ public class GameInstaller : MonoInstaller
     {
         // ЕДИНСТВЕННОЕ место решения: какой класс отдаст настройки.
         // Вся игра дальше работает через интерфейс и не знает разницы
-        if (_source == ConfigSource.ScriptableObject && _configAsset != null)
+        if (_source == ConfigSource.File)
         {
             Container.Bind<IConfigProvider>()
-                .To<ScriptableObjectConfigProvider>()
-                .AsSingle()
-                .WithArguments(_configAsset); // передаём ассет в конструктор
+                .To<FileConfigProvider>()
+                .AsSingle();
 
-            Debug.Log("[DI] Инъекция: ScriptableObject-провайдер");
+            Debug.Log("[DI] Инъекция: файловый провайдер (JSON, асинхронно)");
         }
-        else
+        else if (_source == ConfigSource.ScriptableObject && _configAsset != null)
         {
             Container.Bind<IConfigProvider>()
                 .To<DummyConfigProvider>()

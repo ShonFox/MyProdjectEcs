@@ -1,0 +1,7 @@
+{
+    "PlayerSpeed": 10,
+    "SprintMultiplier": 2.2,
+    "EnemySpeed": 3.5,
+    "EnemyDamage": 12,
+    "EnemyAttackCooldown": 1.2
+}

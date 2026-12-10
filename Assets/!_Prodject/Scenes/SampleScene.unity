@@ -1577,7 +1577,8 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: 1
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6029841995834352465, guid: 3966590bac1a1d64ca36ab53c6444ba1, type: 3}
   m_SourcePrefab: {fileID: 100100000, guid: 3966590bac1a1d64ca36ab53c6444ba1, type: 3}
 --- !u!1 &1789156301
 GameObject:
