@@ -1311,6 +1311,7 @@ GameObject:
   - component: {fileID: 1338650676}
   - component: {fileID: 1338650675}
   - component: {fileID: 1338650674}
+  - component: {fileID: 1338650677}
   m_Layer: 0
   m_Name: SceneContext
   m_TagString: Untagged
@@ -1330,7 +1331,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2c5aa75f814cd564eb150cbb240345ea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _source: 1
+  _source: 2
   _configAsset: {fileID: 11400000, guid: d90b58000b10f2e41ac88a399b60e04b, type: 2}
 --- !u!114 &1338650675
 MonoBehaviour:
@@ -1379,6 +1380,18 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 9
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1338650677
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1338650673}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bb585cb86a19f3a4e8964d02cf1016cb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1660081879
 GameObject:
   m_ObjectHideFlags: 0
