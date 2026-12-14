@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   PlayerSpeed: 5
   SprintMultiplier: 2
-  EnemySpeed: 3
-  EnemyDamage: 10
+  EnemySpeed: 5
+  EnemyDamage: 20
   EnemyAttackCooldown: 1.5
